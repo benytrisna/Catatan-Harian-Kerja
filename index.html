@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b59"><title>Catatan Kerja Harian</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header><h1>📘 Catatan Kerja Harian</h1><p>Buku catatan pekerjaan pribadi</p></header>
+<div class="wrap">
+
+<nav class="nav no-print"><button class="active" data-tab="home">🏠 Beranda</button><button data-tab="form">✍️ Catat Kegiatan</button><button data-tab="archive">📁 Arsip</button><button data-tab="reports">📊 Laporan</button></nav>
+<section id="home" class="tab">
+<div class="panel"><h2>Ringkasan Kegiatan</h2>
+<div class="grid">
+<div class="stat"><span class="muted">Total catatan</span><b id="totalCount">0</b></div>
+<div class="stat"><span class="muted">Jumlah kegiatan dalam periode</span><b id="monthCount">0</b></div>
+</div>
+<div class="grid layout-1">
+<div><label for="summaryStart">Tanggal mulai</label><input id="summaryStart" type="date"></div>
+<div><label for="summaryEnd">Tanggal akhir</label><input id="summaryEnd" type="date"></div>
+</div>
+<p class="muted layout-2" id="summaryPeriodText">Pilih batas periode ringkasan.</p>
+</div>
+<div class="panel"><h2>Kegiatan Terbaru</h2><div id="recent"><p class="muted">Belum ada catatan. Tekan “Catat Kegiatan” untuk memulai.</p></div></div>
+<div class="notice"><strong>Koneksi database & storage</strong><p id="connection">Memeriksa koneksi...</p><button class="btn" id="checkConnection">Uji koneksi</button></div>
+</section>
+<section id="form" class="tab hidden"><div class="panel"><h2 id="formTitle">Tambah Kegiatan</h2><form id="entryForm"><input type="hidden" id="entryId"><label for="date">Tanggal kegiatan</label><input id="date" type="date" required><label for="title">Judul pekerjaan</label><input id="title" maxlength="120" placeholder="Contoh: Pemeriksaan dokumen" required><label for="description">Uraian kegiatan</label><textarea id="description" placeholder="Tuliskan kegiatan yang dikerjakan..."></textarea><label for="result">Hasil pekerjaan</label><textarea id="result" placeholder="Tuliskan hasil pekerjaan..."></textarea><label for="obstacle">Kendala / catatan</label><textarea id="obstacle" placeholder="Jika ada..."></textarea><label for="files">Lampiran foto atau dokumen</label><input id="files" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.xls,.xlsx" multiple><p class="muted">Bisa memilih banyak file sekaligus (misalnya 5 foto dan 3 PDF). Untuk menambah file saat mengedit, pilih file tambahan lalu simpan.</p><div id="selectedFiles" class="filelist" aria-live="polite"></div><div id="existingFiles" class="filelist"></div><div class="actions"><button class="btn primary" type="submit">💾 Simpan Kegiatan</button><button class="btn" type="button" id="resetForm">Kosongkan</button></div></form></div></section>
+<section id="archive" class="tab hidden"><div class="panel"><h2>Arsip Kegiatan</h2><input id="search" placeholder="Cari judul atau uraian..."><div class="grid"><div><label for="filterMonth">Filter bulan</label><input id="filterMonth" type="month"></div><div><label for="sortOrder">Urutan</label><select id="sortOrder"><option value="new">Terbaru</option><option value="old">Terlama</option></select></div></div><div id="archiveList"></div></div></section>
+<section id="reports" class="tab hidden"><div class="panel"><h2>Laporan Periode</h2><div class="grid"><div><label for="reportStart">Mulai</label><input id="reportStart" type="date"></div><div><label for="reportEnd">Sampai</label><input id="reportEnd" type="date"></div></div><div id="reportSummary" class="muted layout-3">Pilih bulan untuk melihat rekap.</div><div id="reportContent"></div><div class="actions no-print"><button class="btn primary" id="printReport">🖨️ Cetak / Simpan PDF</button><button class="btn" id="exportCsv">📊 Unduh Excel (CSV)</button></div><p class="muted no-print">Untuk PDF, pilih “Simpan sebagai PDF” pada menu cetak browser. File CSV dapat dibuka dengan Excel.</p></div></section>
+
+<footer>Catatan Kerja Harian · Versi Cloud</footer>
+</div>
+<script src="js/config.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/app.js" defer></script></body></html>
