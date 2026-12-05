@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#173b59"><title>Catatan Kerja Harian</title>
-<link rel="stylesheet" href="css/style.css"></head>
+<link rel="stylesheet" href="css/style.css?v=1.2"></head>
 <body>
 <header><h1>📘 Catatan Kerja Harian</h1><p>Buku catatan pekerjaan pribadi</p></header>
 <div class="wrap">
@@ -21,7 +21,12 @@
 </div>
 <p class="muted layout-2" id="summaryPeriodText">Pilih batas periode ringkasan.</p>
 </div>
-<div class="panel"><h2>Kegiatan Terbaru</h2><div id="recent"><p class="muted">Belum ada catatan. Tekan “Catat Kegiatan” untuk memulai.</p></div></div>
+<div class="panel"><h2>Rekapitulasi Kegiatan</h2>
+<div class="recap-tools no-print"><input id="recapSearch" type="search" placeholder="Cari judul, uraian, hasil atau kendala..." aria-label="Cari kegiatan"><button class="btn" id="recapCsv">Unduh Excel (CSV)</button><button class="btn" id="recapPrint">Cetak / PDF</button></div>
+<div class="table-scroll" tabindex="0" aria-label="Tabel rekapitulasi kegiatan"><table class="recap-table"><thead><tr><th>No.</th><th>Tanggal</th><th>Kegiatan</th><th>Uraian</th><th>Hasil</th><th>Kendala</th><th>Dokumen</th><th class="no-print">Aksi</th></tr></thead><tbody id="recent"><tr><td colspan="8">Memuat catatan...</td></tr></tbody></table></div>
+<div class="recap-pagination no-print"><span id="recapInfo" class="muted"></span><label for="recapSize">Baris per halaman</label><select id="recapSize"><option>10</option><option>25</option><option>50</option><option>100</option></select><button class="btn" id="recapPrev">Sebelumnya</button><button class="btn" id="recapNext">Berikutnya</button></div>
+</div>
+<dialog id="recapDetail" class="detail-dialog"><div id="recapDetailBody"></div><button class="btn primary" id="recapClose">Tutup</button></dialog>
 <div class="notice"><strong>Koneksi database & storage</strong><p id="connection">Memeriksa koneksi...</p><button class="btn" id="checkConnection">Uji koneksi</button></div>
 </section>
 <section id="form" class="tab hidden"><div class="panel"><h2 id="formTitle">Tambah Kegiatan</h2><form id="entryForm"><input type="hidden" id="entryId"><label for="date">Tanggal kegiatan</label><input id="date" type="date" required><label for="title">Judul pekerjaan</label><input id="title" maxlength="120" placeholder="Contoh: Pemeriksaan dokumen" required><label for="description">Uraian kegiatan</label><textarea id="description" placeholder="Tuliskan kegiatan yang dikerjakan..."></textarea><label for="result">Hasil pekerjaan</label><textarea id="result" placeholder="Tuliskan hasil pekerjaan..."></textarea><label for="obstacle">Kendala / catatan</label><textarea id="obstacle" placeholder="Jika ada..."></textarea><label for="files">Lampiran foto atau dokumen</label><input id="files" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.xls,.xlsx" multiple><p class="muted">Bisa memilih banyak file sekaligus (misalnya 5 foto dan 3 PDF). Untuk menambah file saat mengedit, pilih file tambahan lalu simpan.</p><div id="selectedFiles" class="filelist" aria-live="polite"></div><div id="existingFiles" class="filelist"></div><div class="actions"><button class="btn primary" type="submit">💾 Simpan Kegiatan</button><button class="btn" type="button" id="resetForm">Kosongkan</button></div></form></div></section>
@@ -30,6 +35,6 @@
 
 <footer>Catatan Kerja Harian · Versi Cloud</footer>
 </div>
-<script src="js/config.js" defer></script>
-<script src="js/api.js" defer></script>
-<script src="js/app.js" defer></script></body></html>
+<script src="js/config.js?v=1.2" defer></script>
+<script src="js/api.js?v=1.2" defer></script>
+<script src="js/app.js?v=1.2" defer></script></body></html>
