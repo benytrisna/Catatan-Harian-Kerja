@@ -94,3 +94,24 @@ setInterval(autoSync,SYNC_INTERVAL);
 window.addEventListener('focus',autoSync);
 window.addEventListener('online',autoSync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoSync();});
+
+// Tanggal WIB diperbarui tanpa reload atau permintaan API.
+(() => {
+  const el = document.getElementById('headerDate');
+  if (!el) return;
+  const fmt = new Intl.DateTimeFormat('id-ID', {timeZone:'Asia/Jakarta', weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const iso = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Jakarta', year:'numeric',month:'2-digit',day:'2-digit'});
+  function updateHeaderDate(){
+    const now = new Date();
+    const value = fmt.format(now);
+    if(el.textContent !== value){
+      el.textContent = value;
+      const parts = Object.fromEntries(iso.formatToParts(now).map(p=>[p.type,p.value]));
+      el.dateTime = `${parts.year}-${parts.month}-${parts.day}`;
+    }
+  }
+  updateHeaderDate();
+  setInterval(updateHeaderDate, 1000);
+  document.addEventListener('visibilitychange', updateHeaderDate);
+  window.addEventListener('focus', updateHeaderDate);
+})();
