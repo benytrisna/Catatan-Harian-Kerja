@@ -6,6 +6,12 @@ Struktur:
 - js/app.js : seluruh JavaScript/fungsi aplikasi
 - assets/ : tempat file gambar/ikon pendukung
 
+Perubahan:
+- Ringkasan Beranda memiliki tanggal mulai dan tanggal akhir.
+- Jumlah kegiatan dihitung berdasarkan tanggal kegiatan yang berada dalam rentang tersebut.
+- Rentang awal otomatis dari tanggal 1 bulan berjalan sampai hari ini.
+- Total catatan tetap menampilkan seluruh catatan.
+
 Cara menggunakan:
 1. Ekstrak folder ini.
 2. Buka index.html menggunakan Chrome.
@@ -18,4 +24,5 @@ Gunakan menu Backup secara berkala untuk menyimpan salinan data.
 Jangan hapus data situs/browser sebelum membuat backup.
 
 Catatan:
-Tampilan, menu, dan fungsi dari file HTML sumber dipertahankan. CSS dan JavaScript hanya dipindahkan ke file terpisah.
+Perubahan hanya dilakukan pada ringkasan di Beranda. Menu, tampilan umum,
+arsip, formulir, laporan, backup, dan fungsi lainnya dipertahankan.

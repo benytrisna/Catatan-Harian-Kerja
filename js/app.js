@@ -4,11 +4,18 @@ function all(){return new Promise((res,rej)=>{let r=db.transaction(STORE).object
 function put(v){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(v);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
 function del(id){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
 const $=id=>document.getElementById(id);let currentFiles=[];const today=new Date().toISOString().slice(0,10), month=today.slice(0,7);$('date').value=today;$('reportMonth').value=month;$('filterMonth').value=month;
+$('summaryStart').value=month+'-01';$('summaryEnd').value=today;
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(d){return d?new Date(d+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):''}
 function tab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==name));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));if(name==='home'||name==='archive'||name==='reports')refresh()}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-async function refresh(){let a=await all();a.sort((x,y)=>y.date.localeCompare(x.date));$('totalCount').textContent=a.length;$('monthCount').textContent=a.filter(x=>x.date.startsWith(month)).length;$('recent').innerHTML=a.slice(0,4).map(card).join('')||'<p class="muted">Belum ada catatan.</p>';renderArchive(a);renderReport(a)}
+async function refresh(){let a=await all();a.sort((x,y)=>y.date.localeCompare(x.date));$('totalCount').textContent=a.length;
+let start=$('summaryStart').value,end=$('summaryEnd').value;
+let validPeriod=!!start&&!!end&&start<=end;
+$('monthCount').textContent=validPeriod?a.filter(x=>x.date>=start&&x.date<=end).length:'—';
+$('summaryPeriodText').textContent=validPeriod?`Periode ${fmt(start)} sampai ${fmt(end)}.`:'Tanggal periode belum valid. Pastikan tanggal mulai tidak melewati tanggal akhir.';
+$('recent').innerHTML=a.slice(0,4).map(card).join('')||'<p class="muted">Belum ada catatan.</p>';renderArchive(a);renderReport(a)}
+$('summaryStart').onchange=$('summaryEnd').onchange=()=>refresh();
 function card(x){return `<div class="entry"><h3>${esc(x.title)}</h3><div class="muted">${fmt(x.date)}</div><p>${esc(x.description||'')}</p><span class="tag">📎 ${(x.files||[]).length} lampiran</span><div class="actions no-print"><button class="btn" onclick="editEntry('${x.id}')">Edit</button><button class="btn danger" onclick="deleteEntry('${x.id}')">Hapus</button></div></div>`}
 function renderArchive(a){let q=$('search').value.toLowerCase(),m=$('filterMonth').value,order=$('sortOrder').value;let v=a.filter(x=>(!m||x.date.startsWith(m))&&(!q||[x.title,x.description,x.result,x.obstacle].join(' ').toLowerCase().includes(q)));if(order==='old')v.reverse();$('archiveList').innerHTML=v.map(card).join('')||'<p class="muted">Tidak ada kegiatan yang cocok.</p>'}
 $('search').oninput=$('filterMonth').onchange=$('sortOrder').onchange=()=>all().then(renderArchive);

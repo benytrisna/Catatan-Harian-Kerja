@@ -1,1 +1,1 @@
-Folder assets untuk gambar, ikon, atau file pendukung website jika nanti diperlukan.
+Folder ini disediakan untuk gambar atau ikon pendukung jika diperlukan.

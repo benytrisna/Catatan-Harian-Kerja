@@ -9,7 +9,17 @@
 <div class="wrap">
 <nav class="nav no-print"><button class="active" data-tab="home">🏠 Beranda</button><button data-tab="form">✍️ Catat Kegiatan</button><button data-tab="archive">📁 Arsip</button><button data-tab="reports">📊 Laporan</button><button data-tab="backup">💾 Backup</button></nav>
 <section id="home" class="tab">
-<div class="panel"><h2>Ringkasan Kegiatan</h2><div class="grid"><div class="stat"><span class="muted">Total catatan</span><b id="totalCount">0</b></div><div class="stat"><span class="muted">Bulan ini</span><b id="monthCount">0</b></div></div></div>
+<div class="panel"><h2>Ringkasan Kegiatan</h2>
+<div class="grid">
+<div class="stat"><span class="muted">Total catatan</span><b id="totalCount">0</b></div>
+<div class="stat"><span class="muted">Jumlah kegiatan dalam periode</span><b id="monthCount">0</b></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label for="summaryStart">Tanggal mulai</label><input id="summaryStart" type="date"></div>
+<div><label for="summaryEnd">Tanggal akhir</label><input id="summaryEnd" type="date"></div>
+</div>
+<p class="muted" id="summaryPeriodText" style="margin:10px 0 0">Pilih batas periode ringkasan.</p>
+</div>
 <div class="panel"><h2>Kegiatan Terbaru</h2><div id="recent"><p class="muted">Belum ada catatan. Tekan “Catat Kegiatan” untuk memulai.</p></div></div>
 <div class="notice">Data versi Chrome ini disimpan di browser/perangkat ini. Jangan hapus data situs atau browser sebelum membuat backup. Versi ini belum tersambung dengan APK.</div>
 </section>
